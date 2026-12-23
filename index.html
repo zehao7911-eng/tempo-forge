@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#120c0a">
+  <title>TEMPO FORGE — 3D Rhythm Blacksmith</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-shell">
+    <div id="viewport">
+      <canvas id="game-canvas" aria-label="Tempo Forge 3D Blacksmith Rhythm Game"></canvas>
+
+      <!-- Minimal Prestigious Editorial HUD (Zangeki Tofu Restraint + Crisp Readability!) -->
+      <header id="hud-top">
+        <div id="hud-left">
+          <div class="stat-kicker" id="phase-kicker">INGOT · 1/4</div>
+          <div class="quality-row">
+            <span id="quality-value">100.0</span><span class="quality-pct">%</span>
+          </div>
+          <div class="stage-bar" aria-label="Forging stage progress">
+            <div class="stage-seg"><span class="stage-fill" id="seg-0"></span></div>
+            <div class="stage-seg"><span class="stage-fill" id="seg-1"></span></div>
+            <div class="stage-seg"><span class="stage-fill" id="seg-2"></span></div>
+            <div class="stage-seg"><span class="stage-fill" id="seg-3"></span></div>
+          </div>
+        </div>
+
+        <div id="hud-right">
+          <div id="combo-chip" class="hidden">
+            <span class="combo-num" id="combo-num">0</span>
+            <span class="combo-label">FLOW</span>
+          </div>
+          <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Sound">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+              <path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"></path>
+            </svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span class="btn-text">SOUND</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Beat-Action Callout Cue (floats cleanly without clutter!) -->
+      <div id="cue-banner" class="hidden" aria-live="off">
+        <span id="cue-icon">◆</span>
+        <span id="cue-text">STRIKE!</span>
+      </div>
+
+      <!-- Jewel-Crafted Anti-Stacking Hit Feedback Badge -->
+      <div id="feedback-badge" class="hidden" aria-live="off">
+        <div id="feedback-grade">PERFECT</div>
+        <div id="feedback-sub">RINGING STEEL</div>
+      </div>
+
+      <!-- Zero-Blocking READY Overlay (Open & Tap Anvil Immediately!) -->
+      <div id="ready-overlay">
+        <div class="ready-head">
+          <div class="editorial-seal">鍛 · SMITHY SYMPHONY</div>
+          <h1 class="game-title">TEMPO FORGE</h1>
+          <p class="game-sub">Strike, shear &amp; quench molten steel on the beat</p>
+        </div>
+
+        <div class="ready-bottom">
+          <div class="track-picker" role="group" aria-label="Select Song">
+            <button class="track-pill active" type="button" data-track="ember">
+              <span class="tp-name">EMBER</span>
+              <span class="tp-bpm">112 BPM</span>
+            </button>
+            <button class="track-pill" type="button" data-track="iron">
+              <span class="tp-name">IRON</span>
+              <span class="tp-bpm">124 BPM</span>
+            </button>
+            <button class="track-pill" type="button" data-track="dragon">
+              <span class="tp-name">DRAGON</span>
+              <span class="tp-bpm">136 BPM</span>
+            </button>
+          </div>
+
+          <div class="gesture-strip">
+            <span><b>TAP</b> Strike</span>
+            <span class="dot">·</span>
+            <span><b>SWIPE</b> Edge</span>
+            <span class="dot">·</span>
+            <span><b>HOLD</b> Quench</span>
+          </div>
+
+          <button id="btn-start" type="button">
+            <span class="pulse-dot"></span>
+            TAP ANVIL TO FORGE
+          </button>
+        </div>
+      </div>
+
+      <!-- Dramatic & Humorous Ceremonial Sword Reveal Overlay (Katanakake Spotlight!) -->
+      <section id="result-overlay" class="hidden" aria-label="Forged Blade Appraisal">
+        <div class="result-top">
+          <div class="appraisal-stamp" id="result-rank">S+</div>
+          <div class="appraisal-kicker" id="result-kicker">MASTERWORK APPRAISAL</div>
+          <h2 class="blade-name" id="result-blade-name">DRAGONFANG KATANA</h2>
+          <p class="master-quote" id="result-quote">"Cuts moonlight in half. The Master bows."</p>
+        </div>
+
+        <div class="result-card">
+          <div class="metric-row">
+            <div class="metric">
+              <span class="m-label">QUALITY</span>
+              <span class="m-val gold" id="res-quality">98.4%</span>
+            </div>
+            <div class="metric">
+              <span class="m-label">SCORE</span>
+              <span class="m-val" id="res-score">14,250</span>
+            </div>
+            <div class="metric">
+              <span class="m-label">MAX FLOW</span>
+              <span class="m-val" id="res-combo">32×</span>
+            </div>
+          </div>
+          <div class="metric-sub" id="res-detail">PERFECT 28 · GREAT 6 · DENTS 0</div>
+
+          <div class="result-actions">
+            <button id="btn-retry" class="btn-primary" type="button">FORGE AGAIN</button>
+            <button id="btn-next-track" class="btn-secondary" type="button">NEXT SONG</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
