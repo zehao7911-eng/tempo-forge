@@ -1,15 +1,16 @@
-// ForgeAudio — Sample-Accurate Japanese Taiko, Shamisen, Tuned Anvil & Steam Quench Synthesizer
-// Studio DynamicsCompressor + Smithy Timber-Hall Echo Bus + Bulletproof iOS/Android/WeChat Unlock!
+// ForgeAudio V2 — Cinematic Japanese Odaiko, Shime-Daiko, Koto/Shamisen, Shakuhachi Flute & Harmonic Forged Steel!
+// Studio DynamicsCompressor + Timber Smithy-Hall Stereo Delay + Escalating 4-Phase Arrangement + Overdrive Layer!
 
 const NOTE = {
+  D2: 73.42, A2: 110.0, B2: 123.47,
   D3: 146.83, E3: 164.81, G3: 196.0, A3: 220.0, B3: 246.94,
   D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.0, A4: 440.0, B4: 493.88,
   D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99, A5: 880.0, B5: 987.77,
-  D6: 1174.66, E6: 1318.51, A6: 1760.0
+  D6: 1174.66, E6: 1318.51, G6: 1567.98, A6: 1760.0
 };
 
-// Japanese Yo / Pentatonic Scale (D-E-G-A-B) — unmistakably heroic Japanese artisan energy!
-const YO_SCALE = [NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A5, NOTE.B5, NOTE.D6, NOTE.E6];
+// Heroic Japanese Yo Pentatonic (D-E-G-A-B) for tuned singing anvil hits
+const YO_SCALE = [NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A5, NOTE.B5, NOTE.D6, NOTE.E6, NOTE.G6];
 
 export const TRACK_LIST = ['ember', 'iron', 'dragon'];
 
@@ -18,76 +19,114 @@ export const TRACKS = {
     id: 'ember',
     label: 'EMBER PULSE',
     shortLabel: 'EMBER',
-    bpm: 112,
-    durationBeats: 84, // ~45s brisk dramatic forging symphony!
+    bpm: 114,
+    durationBeats: 84,
     scoreMult: 1.0,
-    perfectWin: 0.088, // ±88ms crisp precision sweet spot
-    greatWin: 0.165,
-    goodWin: 0.24,
+    perfectWin: 0.092,
+    greatWin: 0.17,
+    goodWin: 0.25,
     next: 'iron',
-    // 32 eighth-note shamisen & taiko groove (4 bars of 4/4)
     shamisen: [
       'D5', null, 'E5', 'G5', 'A5', null, 'G5', 'E5',
-      'D5', null, 'A4', 'B4', 'D5', null, null, null,
+      'D5', 'E5', 'A4', 'B4', 'D5', null, 'A4', null,
       'G5', null, 'A5', 'B5', 'D6', null, 'B5', 'A5',
-      'G5', 'E5', 'D5', null, 'A4', null, 'B4', null
+      'G5', 'E5', 'D5', 'E5', 'A4', null, 'B4', null
+    ],
+    kotoArp: [
+      'D4', 'A4', 'D5', 'E5', 'A4', 'E5', 'G5', 'A5',
+      'G4', 'D5', 'G5', 'A5', 'D4', 'A4', 'D5', 'A4',
+      'G4', 'B4', 'D5', 'G5', 'A4', 'E5', 'A5', 'B5',
+      'D4', 'A4', 'D5', 'E5', 'D5', 'A4', 'G4', 'E4'
+    ],
+    flute: [
+      'A5', null, null, null, null, null, 'G5', null,
+      'E5', null, null, null, 'D5', null, null, null,
+      'D6', null, null, null, 'B5', null, 'A5', null,
+      'G5', null, 'E5', null, 'D5', null, null, null
     ],
     bass: [
-      'D3', null, null, 'D3', 'A3', null, null, null,
-      'G3', null, null, 'G3', 'D3', null, 'A3', null,
-      'G3', null, null, 'G3', 'A3', null, 'B3', null,
-      'D3', null, 'A3', null, 'D3', null, null, null
+      'D2', null, null, 'D3', 'A2', null, null, 'A2',
+      'G2', null, null, 'G3', 'D2', null, 'A2', null,
+      'G2', null, null, 'G3', 'A2', null, 'B2', null,
+      'D2', null, 'A2', null, 'D2', null, 'A2', null
     ]
   },
   iron: {
     id: 'iron',
     label: 'IRON DUET',
     shortLabel: 'IRON',
-    bpm: 124,
-    durationBeats: 92, // ~44.5s
+    bpm: 126,
+    durationBeats: 92,
     scoreMult: 1.25,
-    perfectWin: 0.080,
-    greatWin: 0.15,
-    goodWin: 0.22,
+    perfectWin: 0.084,
+    greatWin: 0.155,
+    goodWin: 0.23,
     next: 'dragon',
     shamisen: [
-      'A5', 'G5', 'E5', null, 'D5', 'E5', 'G5', null,
-      'A5', null, 'B5', 'A5', 'G5', 'E5', 'D5', null,
+      'A5', 'G5', 'E5', null, 'D5', 'E5', 'G5', 'A5',
+      'B5', null, 'A5', 'G5', 'E5', 'D5', 'E5', null,
       'D5', 'G5', 'A5', 'B5', 'D6', null, 'B5', 'A5',
-      'B5', 'A5', 'G5', 'E5', 'D5', null, 'A4', null
+      'B5', 'A5', 'G5', 'E5', 'D5', null, 'A4', 'B4'
+    ],
+    kotoArp: [
+      'D4', 'A4', 'E5', 'A5', 'D4', 'A4', 'G5', 'E5',
+      'G4', 'D5', 'G5', 'B5', 'A4', 'E5', 'A5', 'E5',
+      'G4', 'D5', 'A5', 'B5', 'A4', 'E5', 'B5', 'D6',
+      'D4', 'A4', 'D5', 'E5', 'A4', 'G4', 'E4', 'A4'
+    ],
+    flute: [
+      'E6', null, null, null, 'D6', null, 'B5', null,
+      'A5', null, null, null, 'G5', null, null, null,
+      'A5', null, 'B5', null, 'D6', null, null, null,
+      'E6', null, 'D6', null, 'A5', null, null, null
     ],
     bass: [
-      'D3', null, 'A3', null, 'D3', null, 'A3', null,
-      'G3', null, 'D3', null, 'A3', null, 'E3', null,
-      'G3', null, 'B3', null, 'A3', null, 'E3', null,
-      'D3', null, 'A3', null, 'D3', null, 'A3', null
+      'D2', null, 'A2', null, 'D2', null, 'A2', null,
+      'G2', null, 'D3', null, 'A2', null, 'E3', null,
+      'G2', null, 'B2', null, 'A2', null, 'E3', null,
+      'D2', null, 'A2', null, 'D2', 'A2', 'D3', null
     ]
   },
   dragon: {
     id: 'dragon',
     label: 'DRAGON FORGE',
     shortLabel: 'DRAGON',
-    bpm: 136,
-    durationBeats: 100, // ~44s
+    bpm: 138,
+    durationBeats: 100,
     scoreMult: 1.5,
-    perfectWin: 0.074,
-    greatWin: 0.14,
-    goodWin: 0.20,
+    perfectWin: 0.078,
+    greatWin: 0.145,
+    goodWin: 0.21,
     next: 'ember',
     shamisen: [
-      'D6', 'B5', 'A5', 'G5', 'A5', 'B5', 'D6', null,
-      'E6', 'D6', 'B5', 'A5', 'G5', 'E5', 'D5', 'E5',
+      'D6', 'B5', 'A5', 'G5', 'A5', 'B5', 'D6', 'E6',
+      'D6', 'B5', 'A5', 'G5', 'E5', 'G5', 'A5', null,
       'G5', 'A5', 'B5', 'D6', 'E6', null, 'D6', 'B5',
-      'A5', 'G5', 'E5', 'G5', 'A5', null, 'D6', null
+      'A5', 'G5', 'E5', 'G5', 'A5', 'B5', 'D6', null
+    ],
+    kotoArp: [
+      'D5', 'A5', 'D6', 'A5', 'E5', 'B5', 'E6', 'B5',
+      'G5', 'D6', 'B5', 'G5', 'A5', 'E6', 'D6', 'A5',
+      'G5', 'B5', 'D6', 'G6', 'A5', 'D6', 'E6', 'A5',
+      'D5', 'A5', 'B5', 'D6', 'E6', 'D6', 'A5', 'D5'
+    ],
+    flute: [
+      'D6', null, null, 'E6', 'G6', null, null, null,
+      'E6', null, 'D6', null, 'B5', null, 'A5', null,
+      'D6', null, 'E6', null, 'G6', null, 'E6', null,
+      'D6', null, null, null, 'A5', null, null, null
     ],
     bass: [
-      'D3', 'D3', 'A3', null, 'D3', 'D3', 'A3', null,
-      'G3', 'G3', 'D3', null, 'A3', 'A3', 'E3', null,
-      'G3', 'G3', 'B3', null, 'A3', 'A3', 'B3', null,
-      'D3', null, 'A3', null, 'D3', 'A3', 'D3', null
+      'D2', 'D2', 'A2', null, 'D2', 'D2', 'A2', null,
+      'G2', 'G2', 'D3', null, 'A2', 'A2', 'E3', null,
+      'G2', 'G2', 'B2', null, 'A2', 'A2', 'B2', null,
+      'D2', null, 'A2', 'D2', 'D2', 'A2', 'D3', null
     ]
   }
 };
+
+// Patch missing G2 safely into NOTE table
+NOTE.G2 = 98.0;
 
 export class ForgeAudio {
   constructor() {
@@ -103,7 +142,7 @@ export class ForgeAudio {
     this.playing = false;
     this.trackId = 'ember';
     this.bpm = TRACKS.ember.bpm;
-    this.phaseLevel = 1; // 1..4 escalates drums & shamisen energy!
+    this.phaseLevel = 1;
     this.comboTier = 0;
 
     this.songStartTime = 0;
@@ -126,7 +165,7 @@ export class ForgeAudio {
 
   setIntensity(phaseLevel, combo) {
     this.phaseLevel = phaseLevel;
-    this.comboTier = combo >= 12 ? 2 : combo >= 5 ? 1 : 0;
+    this.comboTier = combo >= 8 ? 2 : combo >= 4 ? 1 : 0;
   }
 
   unlock() {
@@ -136,37 +175,38 @@ export class ForgeAudio {
       this.ctx = new AC();
 
       this.master = this.ctx.createGain();
-      this.master.gain.value = this.muted ? 0 : 0.84;
+      this.master.gain.value = this.muted ? 0 : 0.88;
       this.master.connect(this.ctx.destination);
 
       this.compressor = this.ctx.createDynamicsCompressor();
-      this.compressor.threshold.value = -13;
-      this.compressor.knee.value = 16;
-      this.compressor.ratio.value = 4.5;
+      this.compressor.threshold.value = -12;
+      this.compressor.knee.value = 18;
+      this.compressor.ratio.value = 4.2;
       this.compressor.attack.value = 0.003;
-      this.compressor.release.value = 0.13;
+      this.compressor.release.value = 0.14;
       this.compressor.connect(this.master);
 
       this.musicGain = this.ctx.createGain();
-      this.musicGain.gain.value = 0.36;
+      this.musicGain.gain.value = 0.42;
       this.musicGain.connect(this.compressor);
 
       this.sfxGain = this.ctx.createGain();
-      this.sfxGain.gain.value = 0.90;
+      this.sfxGain.gain.value = 0.94;
       this.sfxGain.connect(this.compressor);
 
-      // Resonant wooden smithy-hall echo send for ringing anvil strikes & katana shears!
-      this.echoDelay = this.ctx.createDelay(0.4);
-      this.echoDelay.delayTime.value = 0.118;
+      // Resonant wooden smithy-hall cathedral echo bus
+      this.echoDelay = this.ctx.createDelay(0.45);
+      this.echoDelay.delayTime.value = 0.132;
       this.echoFilter = this.ctx.createBiquadFilter();
       this.echoFilter.type = 'lowpass';
-      this.echoFilter.frequency.value = 3600;
+      this.echoFilter.frequency.value = 3400;
       this.echoFb = this.ctx.createGain();
-      this.echoFb.gain.value = 0.18;
+      this.echoFb.gain.value = 0.22;
       this.echoWet = this.ctx.createGain();
-      this.echoWet.gain.value = 0.24;
+      this.echoWet.gain.value = 0.28;
 
       this.sfxGain.connect(this.echoDelay);
+      this.musicGain.connect(this.echoDelay);
       this.echoDelay.connect(this.echoFilter);
       this.echoFilter.connect(this.echoFb);
       this.echoFb.connect(this.echoDelay);
@@ -195,7 +235,7 @@ export class ForgeAudio {
 
   _createNoiseBuffer() {
     const sr = this.ctx.sampleRate;
-    const len = Math.floor(sr * 1.2);
+    const len = Math.floor(sr * 1.4);
     const buf = this.ctx.createBuffer(1, len, sr);
     const d = buf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
@@ -215,7 +255,7 @@ export class ForgeAudio {
     this.muted = muted;
     if (muted) this.stopQuenchHiss();
     if (this.master && this.ctx) {
-      this.master.gain.setTargetAtTime(muted ? 0 : 0.84, this.ctx.currentTime, 0.03);
+      this.master.gain.setTargetAtTime(muted ? 0 : 0.88, this.ctx.currentTime, 0.03);
     }
   }
 
@@ -252,7 +292,7 @@ export class ForgeAudio {
     this.songStartTime = this.ctx.currentTime + 0.04;
     this.nextStepIndex = 0;
     this.playing = true;
-    this.schedulerId = window.setInterval(() => this._schedule(), 25);
+    this.schedulerId = window.setInterval(() => this._schedule(), 22);
     this._schedule();
   }
 
@@ -285,50 +325,85 @@ export class ForgeAudio {
         const beatInBar = (idx / 2) % 4;
         const t = Math.max(now + 0.004, stepTime);
 
-        // Thunderous Taiko Drum Heartbeat!
+        // 1. Massive Chest-Thumping Odaiko War Drum + Shime-Daiko Rim Syncopation!
         if (isQuarter) {
-          this._playTaiko(t, beatInBar === 0 ? 0.42 : beatInBar === 2 ? 0.34 : 0.22, beatInBar === 0 ? 115 : 138);
+          const isAccent = beatInBar === 0 || beatInBar === 2;
+          this._playOdaiko(t, isAccent ? 0.54 : 0.30, beatInBar === 0 ? 118 : 142);
           if (beatInBar === 1 || beatInBar === 3) {
-            this._playHyoshigiClap(t, 0.16 + this.phaseLevel * 0.02);
+            this._playHyoshigiClap(t, 0.18 + this.phaseLevel * 0.025);
           }
         } else if (this.phaseLevel >= 2 || this.comboTier >= 1) {
-          // Brisk festival taiko rim-click on offbeats as forge heats up!
-          this._playTaikoRim(t, this.phaseLevel >= 3 ? 0.16 : 0.10);
-        }
-
-        // Sharp Plucked Japanese Shamisen Melody!
-        const sn = tr.shamisen[idx];
-        if (sn && NOTE[sn]) {
-          this._playShamisen(NOTE[sn], t, stepDur * 1.4, 0.23, this.musicGain);
-          if (this.comboTier >= 2) {
-            this._playShamisen(NOTE[sn] * 2, t + 0.01, stepDur * 0.85, 0.07, this.musicGain);
+          this._playTaikoRim(t, this.phaseLevel >= 3 ? 0.18 : 0.11);
+          if (this.phaseLevel >= 3 && (idx % 4 === 3)) {
+            this._playOdaiko(t, 0.24, 155);
           }
         }
 
-        // Deep Resonance Shamisen / Odaiko Bassline
+        // 2. Flowing Plucked Japanese Koto Arpeggio Bed (enters Phase 2 or Forge Spirit!)
+        const kn = tr.kotoArp[idx];
+        if (kn && NOTE[kn] && (this.phaseLevel >= 2 || this.comboTier >= 1)) {
+          this._playKoto(NOTE[kn], t, stepDur * 1.85, this.comboTier >= 2 ? 0.16 : 0.11);
+        }
+
+        // 3. Sharp Percussive Shamisen Lead!
+        const sn = tr.shamisen[idx];
+        if (sn && NOTE[sn]) {
+          this._playShamisen(NOTE[sn], t, stepDur * 1.45, 0.24, this.musicGain);
+          if (this.comboTier >= 2) {
+            // Radiant octave sparkle during FORGE SPIRIT overdrive!
+            this._playKoto(NOTE[sn] * 2, t + 0.008, stepDur * 1.2, 0.09);
+          }
+        }
+
+        // 4. Atmospheric Breathy Shakuhachi Bamboo Flute Melody (soars in Phase 3 & 4!)
+        const fn = tr.flute[idx];
+        if (fn && NOTE[fn] && (this.phaseLevel >= 3 || this.comboTier >= 2)) {
+          this._playShakuhachi(NOTE[fn], t, stepDur * 3.2, 0.13);
+        }
+
+        // 5. Deep Sub-Harmonic Taiko/Shamisen Bass
         const bn = tr.bass[idx];
         if (bn && NOTE[bn]) {
-          this._playDeepBass(NOTE[bn], t, stepDur * 1.65, 0.28, this.musicGain);
+          this._playDeepBass(NOTE[bn], t, stepDur * 1.8, 0.34, this.musicGain);
         }
       }
       this.nextStepIndex++;
     }
   }
 
-  // ---- Instruments ----
-  _playTaiko(t, vol, startHz = 125) {
+  // ---- Studio Instruments ----
+  _playOdaiko(t, vol, startHz = 122) {
+    // Sub-punch membrane + leather attack snap!
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     o.type = 'sine';
     o.frequency.setValueAtTime(startHz, t);
-    o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+    o.frequency.exponentialRampToValueAtTime(38, t + 0.13);
     g.gain.setValueAtTime(0.0001, t);
     g.gain.linearRampToValueAtTime(vol, t + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
     o.connect(g);
     g.connect(this.musicGain);
     o.start(t);
-    o.stop(t + 0.20);
+    o.stop(t + 0.26);
+
+    if (this.noiseBuffer) {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const f = this.ctx.createBiquadFilter();
+      f.type = 'bandpass';
+      f.frequency.setValueAtTime(680, t);
+      f.Q.value = 1.4;
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.0001, t);
+      ng.gain.linearRampToValueAtTime(vol * 0.28, t + 0.003);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.048);
+      src.connect(f);
+      f.connect(ng);
+      ng.connect(this.musicGain);
+      src.start(t);
+      src.stop(t + 0.055);
+    }
   }
 
   _playTaikoRim(t, vol) {
@@ -337,48 +412,71 @@ export class ForgeAudio {
     src.buffer = this.noiseBuffer;
     const f = this.ctx.createBiquadFilter();
     f.type = 'bandpass';
-    f.frequency.setValueAtTime(2400, t);
-    f.Q.value = 3.2;
+    f.frequency.setValueAtTime(2600, t);
+    f.Q.value = 3.5;
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(vol, t + 0.003);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    g.gain.linearRampToValueAtTime(vol, t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.048);
     src.connect(f);
     f.connect(g);
     g.connect(this.musicGain);
     src.start(t);
-    src.stop(t + 0.06);
+    src.stop(t + 0.055);
   }
 
   _playHyoshigiClap(t, vol) {
-    // Crisp Japanese wooden clappers (iconic samurai theater percussive snap!)
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     o.type = 'triangle';
-    o.frequency.setValueAtTime(1680, t);
-    o.frequency.exponentialRampToValueAtTime(1120, t + 0.032);
+    o.frequency.setValueAtTime(1780, t);
+    o.frequency.exponentialRampToValueAtTime(1180, t + 0.03);
     g.gain.setValueAtTime(0.0001, t);
     g.gain.linearRampToValueAtTime(vol, t + 0.002);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.048);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
     o.connect(g);
     g.connect(this.musicGain);
     o.start(t);
-    o.stop(t + 0.055);
+    o.stop(t + 0.058);
+  }
+
+  _playKoto(freq, t, dur, vol) {
+    const o = this.ctx.createOscillator();
+    const o2 = this.ctx.createOscillator();
+    const f = this.ctx.createBiquadFilter();
+    const g = this.ctx.createGain();
+    o.type = 'triangle';
+    o2.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    o2.frequency.setValueAtTime(freq * 2.003, t); // Silk-string shimmering detune
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(freq * 7, t);
+    f.frequency.exponentialRampToValueAtTime(freq * 1.4, t + Math.min(dur, 0.25));
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(f);
+    o2.connect(f);
+    f.connect(g);
+    g.connect(this.musicGain);
+    o.start(t);
+    o2.start(t);
+    o.stop(t + dur + 0.03);
+    o2.stop(t + dur + 0.03);
   }
 
   _playShamisen(freq, t, dur, vol, dest) {
-    // Twangy percussive sawtooth-through-pluck-filter shamisen tone!
     const o = this.ctx.createOscillator();
     const f = this.ctx.createBiquadFilter();
     const g = this.ctx.createGain();
     o.type = 'sawtooth';
     o.frequency.setValueAtTime(freq, t);
     f.type = 'lowpass';
-    f.frequency.setValueAtTime(freq * 6.5, t);
-    f.frequency.exponentialRampToValueAtTime(freq * 1.6, t + Math.min(dur, 0.16));
-    f.Q.value = 2.2;
+    f.frequency.setValueAtTime(freq * 6.8, t);
+    f.frequency.exponentialRampToValueAtTime(freq * 1.5, t + Math.min(dur, 0.16));
+    f.Q.value = 2.4;
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(vol, t + 0.005);
+    g.gain.linearRampToValueAtTime(vol, t + 0.004);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(f);
     f.connect(g);
@@ -387,13 +485,47 @@ export class ForgeAudio {
     o.stop(t + dur + 0.03);
   }
 
+  _playShakuhachi(freq, t, dur, vol) {
+    // Expressive bamboo flute swell with subtle pitch bend & breathy air resonance!
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq * 0.96, t);
+    o.frequency.exponentialRampToValueAtTime(freq, t + 0.09);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.11);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(this.musicGain);
+    o.start(t);
+    o.stop(t + dur + 0.04);
+
+    if (this.noiseBuffer) {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(freq * 2.0, t);
+      bp.Q.value = 5.5;
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.0001, t);
+      ng.gain.linearRampToValueAtTime(vol * 0.35, t + 0.08);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.8);
+      src.connect(bp);
+      bp.connect(ng);
+      ng.connect(this.musicGain);
+      src.start(t);
+      src.stop(t + dur + 0.04);
+    }
+  }
+
   _playDeepBass(freq, t, dur, vol, dest) {
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     o.type = 'triangle';
     o.frequency.setValueAtTime(freq, t);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(vol, t + 0.01);
+    g.gain.linearRampToValueAtTime(vol, t + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g);
     g.connect(dest);
@@ -402,7 +534,6 @@ export class ForgeAudio {
   }
 
   _playMetallicRing(freq, t, dur, vol) {
-    // Authentic forged anvil / tempered steel ring (fundamental + 2.76x metallic bar overtone!)
     const o1 = this.ctx.createOscillator();
     const o2 = this.ctx.createOscillator();
     const g1 = this.ctx.createGain();
@@ -414,12 +545,12 @@ export class ForgeAudio {
     o2.frequency.setValueAtTime(freq * 2.756, t);
 
     g1.gain.setValueAtTime(0.0001, t);
-    g1.gain.linearRampToValueAtTime(vol, t + 0.003);
+    g1.gain.linearRampToValueAtTime(vol, t + 0.002);
     g1.gain.exponentialRampToValueAtTime(0.0001, t + dur);
 
     g2.gain.setValueAtTime(0.0001, t);
-    g2.gain.linearRampToValueAtTime(vol * 0.42, t + 0.002);
-    g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.45);
+    g2.gain.linearRampToValueAtTime(vol * 0.44, t + 0.002);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.48);
 
     o1.connect(g1);
     o2.connect(g2);
@@ -428,15 +559,14 @@ export class ForgeAudio {
     o1.start(t);
     o2.start(t);
     o1.stop(t + dur + 0.03);
-    o2.stop(t + dur * 0.5 + 0.03);
+    o2.stop(t + dur * 0.52 + 0.03);
   }
 
   // ---- Interactive Physical Forge SFX ----
   playUiClick() {
     this.unlock();
     if (!this.ctx || this.muted) return;
-    const t = this.ctx.currentTime;
-    this._playMetallicRing(1180, t, 0.14, 0.16);
+    this._playMetallicRing(1180, this.ctx.currentTime, 0.14, 0.16);
   }
 
   playTrackPreview(id) {
@@ -446,24 +576,22 @@ export class ForgeAudio {
     const t = this.ctx.currentTime;
     const notes = tr.shamisen.filter(Boolean).slice(0, 4);
     notes.forEach((n, i) => {
-      if (NOTE[n]) this._playShamisen(NOTE[n], t + i * 0.085, 0.24, 0.24, this.sfxGain);
+      if (NOTE[n]) this._playShamisen(NOTE[n], t + i * 0.08, 0.25, 0.24, this.sfxGain);
     });
   }
 
-  // Master Blacksmith's Call Cue on the upbeat!
   playMasterCue(type = 'strike') {
     if (!this.ctx || this.muted) return;
     const t = this.ctx.currentTime;
     if (type === 'swipe') {
-      // Crisp whetstone steel scrape cue
       if (this.noiseBuffer) {
         const src = this.ctx.createBufferSource();
         src.buffer = this.noiseBuffer;
         const f = this.ctx.createBiquadFilter();
         f.type = 'bandpass';
-        f.frequency.setValueAtTime(2200, t);
-        f.frequency.exponentialRampToValueAtTime(4800, t + 0.12);
-        f.Q.value = 4.0;
+        f.frequency.setValueAtTime(2400, t);
+        f.frequency.exponentialRampToValueAtTime(5200, t + 0.12);
+        f.Q.value = 3.8;
         const g = this.ctx.createGain();
         g.gain.setValueAtTime(0.0001, t);
         g.gain.linearRampToValueAtTime(0.14, t + 0.02);
@@ -474,65 +602,65 @@ export class ForgeAudio {
         src.start(t);
         src.stop(t + 0.16);
       }
-      this._playMetallicRing(1480, t, 0.12, 0.12);
+      this._playMetallicRing(1560, t, 0.11, 0.11);
     } else if (type === 'quench') {
       this._playMetallicRing(880, t, 0.18, 0.14);
-      this._playMetallicRing(1174, t + 0.06, 0.22, 0.14);
+      this._playMetallicRing(1318, t + 0.055, 0.22, 0.14);
     } else {
-      // Iconic small blacksmith tongs-tap ("tink!") telling you where to strike!
-      this._playMetallicRing(1760, t, 0.09, 0.11);
+      this._playMetallicRing(1760, t, 0.08, 0.10);
     }
   }
 
-  // HEAVY, RINGING, VISCERAL ANVIL HAMMER STRIKE!
+  // VISCERAL, HARMONIC, VELOCITY-LAYERED ANVIL HAMMER IMPACT!
   playAnvilStrike(grade = 'PERFECT', combo = 1) {
     if (!this.ctx || this.muted) return;
     const t = this.ctx.currentTime;
     const pitch = YO_SCALE[Math.min(Math.max(combo - 1, 0), YO_SCALE.length - 1)];
 
-    // 1. Heavy iron mass impact punch (physical weight!)
+    // 1. Sub-chest iron mass crunch!
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     o.type = 'sine';
-    o.frequency.setValueAtTime(165, t);
-    o.frequency.exponentialRampToValueAtTime(46, t + 0.085);
+    o.frequency.setValueAtTime(185, t);
+    o.frequency.exponentialRampToValueAtTime(42, t + 0.095);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(grade === 'PERFECT' ? 0.42 : 0.28, t + 0.003);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    g.gain.linearRampToValueAtTime(grade === 'PERFECT' ? 0.50 : 0.32, t + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
     o.connect(g);
     g.connect(this.sfxGain);
     o.start(t);
-    o.stop(t + 0.14);
+    o.stop(t + 0.16);
 
-    // 2. Singing forged anvil bell tuned to Japanese Yo scale!
+    // 2. Singing Forged Steel Harmonic Chord (makes player feel like the star instrument!)
     if (grade === 'PERFECT') {
-      this._playMetallicRing(pitch, t, 0.56, 0.34);
-      this._playMetallicRing(pitch * 1.5, t + 0.022, 0.48, 0.20);
-      // White-hot spark crackle burst
+      this._playMetallicRing(pitch, t, 0.64, 0.36);
+      this._playMetallicRing(pitch * 1.5, t + 0.018, 0.52, 0.22);
+      this._playMetallicRing(pitch * 2.0, t + 0.036, 0.42, 0.12);
       if (this.noiseBuffer) {
         const src = this.ctx.createBufferSource();
         src.buffer = this.noiseBuffer;
         const f = this.ctx.createBiquadFilter();
         f.type = 'highpass';
-        f.frequency.setValueAtTime(4200, t);
+        f.frequency.setValueAtTime(4600, t);
         const ng = this.ctx.createGain();
         ng.gain.setValueAtTime(0.0001, t);
-        ng.gain.linearRampToValueAtTime(0.18, t + 0.005);
-        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+        ng.gain.linearRampToValueAtTime(0.22, t + 0.004);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
         src.connect(f);
         f.connect(ng);
         ng.connect(this.sfxGain);
         src.start(t);
-        src.stop(t + 0.15);
+        src.stop(t + 0.16);
       }
     } else if (grade === 'GREAT') {
-      this._playMetallicRing(pitch, t, 0.42, 0.26);
+      this._playMetallicRing(pitch, t, 0.45, 0.28);
+      this._playMetallicRing(pitch * 1.5, t + 0.02, 0.34, 0.12);
     } else {
-      this._playMetallicRing(pitch * 0.85, t, 0.26, 0.20);
+      this._playMetallicRing(pitch * 0.85, t, 0.28, 0.20);
     }
   }
 
-  // RAZOR-SHARP HORIZONTAL EDGE-SHEAR SWIPE ("SHING—!!")
+  // RAZOR KATANA EDGE-SHEAR SWIPE ("SHINGGG—!!")
   playEdgeSwipe(grade = 'PERFECT', combo = 1) {
     if (!this.ctx || this.muted) return;
     const t = this.ctx.currentTime;
@@ -544,25 +672,23 @@ export class ForgeAudio {
       const f = this.ctx.createBiquadFilter();
       f.type = 'bandpass';
       f.frequency.setValueAtTime(1400, t);
-      f.frequency.exponentialRampToValueAtTime(6800, t + 0.22);
-      f.Q.value = 3.2;
+      f.frequency.exponentialRampToValueAtTime(7600, t + 0.24);
+      f.Q.value = 3.4;
       const g = this.ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.32, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+      g.gain.linearRampToValueAtTime(0.36, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
       src.connect(f);
       f.connect(g);
       g.connect(this.sfxGain);
       src.start(t);
-      src.stop(t + 0.28);
+      src.stop(t + 0.30);
     }
 
-    // Gleaming ascending katana steel ring!
-    this._playMetallicRing(base * 1.5, t, 0.52, grade === 'PERFECT' ? 0.30 : 0.22);
-    this._playMetallicRing(base * 2.0, t + 0.04, 0.58, grade === 'PERFECT' ? 0.24 : 0.15);
+    this._playMetallicRing(base * 1.5, t, 0.56, grade === 'PERFECT' ? 0.32 : 0.24);
+    this._playMetallicRing(base * 2.0, t + 0.038, 0.62, grade === 'PERFECT' ? 0.26 : 0.16);
   }
 
-  // ROARING WATER-TROUGH STEAM QUENCH ("FSHHHHHHH—")
   startQuenchHiss() {
     if (!this.ctx || this.muted || !this.noiseBuffer) return;
     this.stopQuenchHiss();
@@ -573,13 +699,13 @@ export class ForgeAudio {
 
     const f = this.ctx.createBiquadFilter();
     f.type = 'bandpass';
-    f.frequency.setValueAtTime(1800, t);
-    f.frequency.exponentialRampToValueAtTime(4200, t + 0.75);
-    f.Q.value = 0.9;
+    f.frequency.setValueAtTime(1600, t);
+    f.frequency.exponentialRampToValueAtTime(4800, t + 0.80);
+    f.Q.value = 0.85;
 
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.28, t + 0.06);
+    g.gain.linearRampToValueAtTime(0.32, t + 0.05);
 
     src.connect(f);
     f.connect(g);
@@ -604,23 +730,23 @@ export class ForgeAudio {
     this.stopQuenchHiss();
     if (!this.ctx || this.muted) return;
     const t = this.ctx.currentTime;
-    // Crystal-clear tempered blade resonance chord!
+    // Huge triumphant Taiko + tempered crystalline Damascus chord!
+    this._playOdaiko(t, 0.45, 110);
     [NOTE.D5, NOTE.A5, NOTE.D6, NOTE.E6].forEach((f, i) => {
-      this._playMetallicRing(f, t + i * 0.032, 0.72, grade === 'PERFECT' ? 0.26 : 0.18);
+      this._playMetallicRing(f, t + i * 0.028, 0.80, grade === 'PERFECT' ? 0.28 : 0.20);
     });
   }
 
-  // Heavy dull iron miss clank (instantly communicates denting the blade!)
   playClankMiss() {
     if (!this.ctx || this.muted) return;
     const t = this.ctx.currentTime;
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     o.type = 'sawtooth';
-    o.frequency.setValueAtTime(215, t);
-    o.frequency.exponentialRampToValueAtTime(78, t + 0.16);
+    o.frequency.setValueAtTime(210, t);
+    o.frequency.exponentialRampToValueAtTime(72, t + 0.16);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.22, t + 0.006);
+    g.gain.linearRampToValueAtTime(0.24, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
     o.connect(g);
     g.connect(this.sfxGain);
@@ -632,16 +758,15 @@ export class ForgeAudio {
     if (!this.ctx || this.muted) return;
     const t = this.ctx.currentTime;
     if (isMasterwork) {
-      this._playTaiko(t, 0.48, 105);
-      this.playEdgeSwipe('PERFECT', 5);
+      this._playOdaiko(t, 0.56, 102);
+      this.playEdgeSwipe('PERFECT', 6);
       [NOTE.D5, NOTE.E5, NOTE.A5, NOTE.D6, NOTE.E6].forEach((f, i) => {
-        this._playShamisen(f, t + 0.14 + i * 0.07, 0.65, 0.25, this.sfxGain);
+        this._playShamisen(f, t + 0.12 + i * 0.068, 0.72, 0.26, this.sfxGain);
       });
     } else {
-      // Hilarious solemn sad wooden clonk for forging a Bent Butter Knife!
-      this._playHyoshigiClap(t, 0.25);
-      this._playDeepBass(NOTE.E3, t + 0.14, 0.45, 0.26, this.sfxGain);
-      this._playDeepBass(NOTE.D3, t + 0.38, 0.65, 0.26, this.sfxGain);
+      this._playHyoshigiClap(t, 0.28);
+      this._playDeepBass(NOTE.E3, t + 0.14, 0.46, 0.28, this.sfxGain);
+      this._playDeepBass(NOTE.D3, t + 0.38, 0.68, 0.28, this.sfxGain);
     }
   }
 }
